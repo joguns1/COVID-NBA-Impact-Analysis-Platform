@@ -8,20 +8,24 @@ function CovidDashboard() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let mounted = true;
     const fetchCovidData = async () => {
       try {
         setLoading(true);
         const res = await fetch(`${API_BASE_URL}/covid/summary`);
         if (!res.ok) throw new Error("Failed to fetch COVID data");
         const data = await res.json();
-        setCovidData(data);
+        if (mounted) setCovidData(data);
       } catch (err) {
-        setError(err.message);
+        if (mounted) setError(err.message);
       } finally {
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
     fetchCovidData();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   if (loading)
@@ -37,7 +41,47 @@ function CovidDashboard() {
       </div>
     );
 
-  const analysis = covidData?.enhanced_analysis?.comprehensive_analysis;
+  const rawAnalysis = covidData?.enhanced_analysis?.comprehensive_analysis;
+
+  const analysisBase = {
+    global_context: {},
+    nba_connection: {},
+    key_insights: [],
+    conclusion: { title: "", summary: "" },
+  };
+
+  let analysis = { ...analysisBase };
+
+  if (rawAnalysis) {
+    if (typeof rawAnalysis === "string") {
+      analysis = { ...analysisBase, global_context: rawAnalysis, nba_connection: rawAnalysis };
+    } else if (typeof rawAnalysis === "object") {
+      analysis = {
+        global_context: rawAnalysis.global_context || {},
+        nba_connection: rawAnalysis.nba_connection || {},
+        key_insights: rawAnalysis.key_insights || rawAnalysis.keyInsights || [],
+        conclusion: rawAnalysis.conclusion || { title: "", summary: "" },
+      };
+
+      if (rawAnalysis.pandemic_timeline) {
+        analysis.nba_connection = {
+          ...analysis.nba_connection,
+          nba_as_pandemic_catalyst: {
+            story: rawAnalysis.pandemic_timeline,
+            timeline: Array.isArray(rawAnalysis.pandemic_timeline) ? rawAnalysis.pandemic_timeline : [rawAnalysis.pandemic_timeline],
+          },
+        };
+      }
+      if (rawAnalysis.nba_impact) {
+        analysis.nba_connection = {
+          ...analysis.nba_connection,
+          unique_nba_innovations: {
+            innovations: Array.isArray(rawAnalysis.nba_impact) ? rawAnalysis.nba_impact : [rawAnalysis.nba_impact],
+          },
+        };
+      }
+    }
+  }
 
   return (
     <div className="covid-container">
@@ -49,189 +93,127 @@ function CovidDashboard() {
         </p>
       </div>
 
-      {analysis && (
-        <div className="covid-results">
-          {/* Global Pandemic Overview */}
-          <section className="pandemic-overview">
-            <h2>{analysis.global_context.pandemic_overview.title}</h2>
-            <p className="overview-summary">
-              {analysis.global_context.pandemic_overview.summary}
-            </p>
-            <div className="key-facts">
-              <h3>Key Global Facts:</h3>
-              <ul>
-                {analysis.global_context.pandemic_overview.key_facts.map(
-                  (fact, index) => (
-                    <li key={index}>{fact}</li>
-                  )
-                )}
-              </ul>
-            </div>
-          </section>
+      <div className="covid-results">
+        <section className="pandemic-overview">
+          <h2>🌍 Global Pandemic Context</h2>
+          <p className="overview-summary">
+            {analysis?.global_context?.pandemic_overview?.summary || (typeof analysis.global_context === "string" ? analysis.global_context : "Overview not available")}
+          </p>
+        </section>
 
-          {/* Global Impacts */}
-          <section className="global-impacts">
-            <h2>🌍 Worldwide Pandemic Impacts</h2>
-            <div className="impact-categories">
-              <div className="impact-category">
-                <h3>👥 Social Impact</h3>
-                <ul>
-                  {analysis.global_context.global_impacts.social.map(
-                    (impact, index) => (
-                      <li key={index}>{impact}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-              <div className="impact-category">
-                <h3>💰 Economic Impact</h3>
-                <ul>
-                  {analysis.global_context.global_impacts.economic.map(
-                    (impact, index) => (
-                      <li key={index}>{impact}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-              <div className="impact-category">
-                <h3>💻 Technology Impact</h3>
-                <ul>
-                  {analysis.global_context.global_impacts.technological.map(
-                    (impact, index) => (
-                      <li key={index}>{impact}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* Sports Industry Impact */}
-          <section className="sports-impact">
-            <h2>🏆 Sports Industry Devastation</h2>
-            <p>
-              {analysis.global_context.sports_industry_devastation.overview}
-            </p>
-            <div className="sports-impacts">
-              <div className="sports-category">
-                <h3>Global Sports Impacts</h3>
-                <ul>
-                  {analysis.global_context.sports_industry_devastation.global_sports_impacts.map(
-                    (impact, index) => (
-                      <li key={index}>{impact}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-              <div className="sports-category">
-                <h3>Financial Devastation</h3>
-                <ul>
-                  {analysis.global_context.sports_industry_devastation.financial_devastation.map(
-                    (impact, index) => (
-                      <li key={index}>{impact}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* NBA as Catalyst */}
-          <section className="nba-catalyst">
-            <h2>{analysis.nba_connection.nba_as_pandemic_catalyst.title}</h2>
-            <p className="catalyst-story">
-              {analysis.nba_connection.nba_as_pandemic_catalyst.story}
-            </p>
-            <div className="timeline">
-              <h3>Timeline of Sports Shutdown:</h3>
-              <ul className="timeline-list">
-                {analysis.nba_connection.nba_as_pandemic_catalyst.timeline.map(
-                  (event, index) => (
-                    <li key={index}>{event}</li>
-                  )
-                )}
-              </ul>
-            </div>
-          </section>
-
-          {/* NBA Innovations */}
-          <section className="nba-innovations">
-            <h2>{analysis.nba_connection.unique_nba_innovations.title}</h2>
-            <ul className="innovations-list">
-              {analysis.nba_connection.unique_nba_innovations.innovations.map(
-                (innovation, index) => (
-                  <li key={index}>{innovation}</li>
-                )
+        <section className="global-impacts">
+          <h2>🌍 Worldwide Pandemic Impacts</h2>
+          {analysis?.global_context?.global_impacts && (
+            <div className="impacts-grid">
+              {analysis.global_context.global_impacts.social && (
+                <div className="impact-column">
+                  <h4>Social</h4>
+                  <ul>
+                    {analysis.global_context.global_impacts.social.map((s, i) => (
+                      <li key={`social-${i}`}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
-            </ul>
-          </section>
+              {analysis.global_context.global_impacts.economic && (
+                <div className="impact-column">
+                  <h4>Economic</h4>
+                  <ul>
+                    {analysis.global_context.global_impacts.economic.map((e, i) => (
+                      <li key={`econ-${i}`}>{e}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {analysis.global_context.global_impacts.technological && (
+                <div className="impact-column">
+                  <h4>Technological</h4>
+                  <ul>
+                    {analysis.global_context.global_impacts.technological.map((t, i) => (
+                      <li key={`tech-${i}`}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
 
-          {/* Key Insights */}
+        <section className="nba-catalyst">
+          <h2>📅 Pandemic Timeline & NBA Response</h2>
+          <p className="catalyst-story">{analysis?.nba_connection?.nba_as_pandemic_catalyst?.story || (typeof analysis.nba_connection === "string" ? analysis.nba_connection : "Timeline not available")}</p>
+        </section>
+
+        <section className="nba-innovations">
+          <h2>🏀 NBA-Specific Impact Analysis</h2>
+          <p className="nba-impact-summary">{analysis?.nba_connection?.unique_nba_innovations?.innovations?.join?.(' ') || analysis?.nba_connection?.unique_nba_innovations?.innovations || (typeof analysis.nba_connection === 'string' ? analysis.nba_connection : '')}</p>
+        </section>
+
+        {/* Key insights and statistics */}
+        {analysis?.key_insights && (
           <section className="key-insights">
-            <h2>🔍 Key Insights</h2>
-            <ul className="insights-list">
-              {analysis.key_insights.map((insight, index) => (
-                <li key={index}>{insight}</li>
+            <h2>🔎 Key Insights</h2>
+            <ul>
+              {analysis.key_insights.map((ki, idx) => (
+                <li key={`ki-${idx}`}>{ki}</li>
               ))}
             </ul>
           </section>
+        )}
 
-          {/* Charts */}
-          <section className="charts-section">
-            <h2>📊 COVID-19 Data Visualization</h2>
-            {covidData.chart_url && (
-              <img
-                src={covidData.chart_url}
-                alt="COVID Trends Chart"
-                className="covid-chart"
-              />
-            )}
-          </section>
-
-          {/* Lasting Changes */}
-          <section className="lasting-changes">
-            <h2>🔄 Lasting Changes in the NBA</h2>
-            <div className="changes-categories">
-              <div className="change-category">
-                <h3>🏥 Operational Changes</h3>
-                <ul>
-                  {analysis.nba_connection.lasting_changes.operational.map(
-                    (change, index) => (
-                      <li key={index}>{change}</li>
-                    )
-                  )}
-                </ul>
+        {analysis?.statistical_insights?.pandemic_scale && (
+          <section className="stat-insights">
+            <h2>📊 Statistical Highlights</h2>
+            <div className="stats-grid">
+              <div className="stat-card">
+                <h4>Peak daily cases (US)</h4>
+                <p>{analysis.statistical_insights.pandemic_scale.peak_daily_cases_us}</p>
               </div>
-              <div className="change-category">
-                <h3>💼 Business Model Changes</h3>
-                <ul>
-                  {analysis.nba_connection.lasting_changes.business_model.map(
-                    (change, index) => (
-                      <li key={index}>{change}</li>
-                    )
-                  )}
-                </ul>
+              <div className="stat-card">
+                <h4>Total US cases</h4>
+                <p>{analysis.statistical_insights.pandemic_scale.total_us_cases}</p>
               </div>
-              <div className="change-category">
-                <h3>🎭 Cultural Changes</h3>
-                <ul>
-                  {analysis.nba_connection.lasting_changes.cultural.map(
-                    (change, index) => (
-                      <li key={index}>{change}</li>
-                    )
-                  )}
-                </ul>
+              <div className="stat-card">
+                <h4>Peak period</h4>
+                <p>{analysis.statistical_insights.pandemic_scale.peak_period}</p>
+              </div>
+              <div className="stat-card">
+                <h4>Duration</h4>
+                <p>{analysis.statistical_insights.pandemic_scale.duration}</p>
               </div>
             </div>
           </section>
+        )}
 
-          {/* Conclusion */}
-          <section className="conclusion">
-            <h2>{analysis.conclusion.title}</h2>
-            <p className="conclusion-summary">{analysis.conclusion.summary}</p>
+        {covidData?.enhanced_analysis?.covid_data_summary && (
+          <section className="covid-data-summary">
+            <h2>🧾 COVID Data Summary (recent)</h2>
+            <div className="summary-list">
+              {Array.isArray(covidData.enhanced_analysis.covid_data_summary) ? (
+                covidData.enhanced_analysis.covid_data_summary.slice(0, 5).map((row, i) => (
+                  <div key={`row-${i}`} className="summary-row">
+                    <strong>{row.location}</strong>: {row.new_cases.toLocaleString ? row.new_cases.toLocaleString() : row.new_cases} new cases, {row.new_deaths} deaths
+                  </div>
+                ))
+              ) : (
+                <div>No summary available</div>
+              )}
+            </div>
           </section>
-        </div>
-      )}
+        )}
+
+        <section className="charts-section">
+          <h2>📈 COVID-19 Global Trends Analysis</h2>
+          {(covidData?.visualization_url || covidData?.chart_url || covidData?.chart_path) && (
+            <img src={covidData.visualization_url || covidData.chart_url || covidData.chart_path} alt="COVID-19 Global Trends" className="covid-chart" />
+          )}
+        </section>
+
+        <section className="conclusion">
+          <h2>{analysis.conclusion.title}</h2>
+          <p className="conclusion-summary">{analysis.conclusion.summary}</p>
+        </section>
+      </div>
     </div>
   );
 }

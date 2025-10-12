@@ -38,3 +38,11 @@ const sessionStorageMock = {
   clear: jest.fn(),
 };
 global.sessionStorage = sessionStorageMock;
+
+// Provide a small compatibility alias: many tests use screen.getByAlt
+// but React Testing Library exposes getByAltText. Add a helper that
+// forwards getByAlt to getByAltText when used on the screen object.
+import { screen } from '@testing-library/react';
+if (!screen.getByAlt && screen.getByAltText) {
+  screen.getByAlt = (...args) => screen.getByAltText(...args);
+}
