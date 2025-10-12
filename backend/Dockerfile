@@ -5,7 +5,9 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     FLASK_ENV=production \
-    FLASK_APP=app.py
+    FLASK_APP=app.py \
+    # Force Matplotlib config/cache to a writable directory inside the container
+    MPLCONFIGDIR=/app/.config/matplotlib
 
 # Create non-root user for security
 RUN groupadd -r appuser && useradd -r -g appuser appuser
@@ -30,7 +32,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY . .
 
 # Create necessary directories and set permissions
-RUN mkdir -p static/charts static/plots cache && \
+RUN mkdir -p static/charts static/plots cache /app/.config/matplotlib && \
     chown -R appuser:appuser /app
 
 # Switch to non-root user
