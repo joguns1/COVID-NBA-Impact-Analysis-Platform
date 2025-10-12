@@ -77,7 +77,7 @@ function TeamDashboard() {
         Click a team to analyze its pandemic-era performance
       </p>
 
-  <div className="team-grid" style={{ display: 'grid' }}>
+      <div className="team-grid" style={{ display: "grid" }}>
         {teams.map((team) => (
           <div
             key={team.abbr}

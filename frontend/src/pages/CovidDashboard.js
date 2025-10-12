@@ -54,7 +54,11 @@ function CovidDashboard() {
 
   if (rawAnalysis) {
     if (typeof rawAnalysis === "string") {
-      analysis = { ...analysisBase, global_context: rawAnalysis, nba_connection: rawAnalysis };
+      analysis = {
+        ...analysisBase,
+        global_context: rawAnalysis,
+        nba_connection: rawAnalysis,
+      };
     } else if (typeof rawAnalysis === "object") {
       analysis = {
         global_context: rawAnalysis.global_context || {},
@@ -68,7 +72,9 @@ function CovidDashboard() {
           ...analysis.nba_connection,
           nba_as_pandemic_catalyst: {
             story: rawAnalysis.pandemic_timeline,
-            timeline: Array.isArray(rawAnalysis.pandemic_timeline) ? rawAnalysis.pandemic_timeline : [rawAnalysis.pandemic_timeline],
+            timeline: Array.isArray(rawAnalysis.pandemic_timeline)
+              ? rawAnalysis.pandemic_timeline
+              : [rawAnalysis.pandemic_timeline],
           },
         };
       }
@@ -76,7 +82,9 @@ function CovidDashboard() {
         analysis.nba_connection = {
           ...analysis.nba_connection,
           unique_nba_innovations: {
-            innovations: Array.isArray(rawAnalysis.nba_impact) ? rawAnalysis.nba_impact : [rawAnalysis.nba_impact],
+            innovations: Array.isArray(rawAnalysis.nba_impact)
+              ? rawAnalysis.nba_impact
+              : [rawAnalysis.nba_impact],
           },
         };
       }
@@ -97,7 +105,10 @@ function CovidDashboard() {
         <section className="pandemic-overview">
           <h2>🌍 Global Pandemic Context</h2>
           <p className="overview-summary">
-            {analysis?.global_context?.pandemic_overview?.summary || (typeof analysis.global_context === "string" ? analysis.global_context : "Overview not available")}
+            {analysis?.global_context?.pandemic_overview?.summary ||
+              (typeof analysis.global_context === "string"
+                ? analysis.global_context
+                : "Overview not available")}
           </p>
         </section>
 
@@ -109,9 +120,11 @@ function CovidDashboard() {
                 <div className="impact-column">
                   <h4>Social</h4>
                   <ul>
-                    {analysis.global_context.global_impacts.social.map((s, i) => (
-                      <li key={`social-${i}`}>{s}</li>
-                    ))}
+                    {analysis.global_context.global_impacts.social.map(
+                      (s, i) => (
+                        <li key={`social-${i}`}>{s}</li>
+                      )
+                    )}
                   </ul>
                 </div>
               )}
@@ -119,9 +132,11 @@ function CovidDashboard() {
                 <div className="impact-column">
                   <h4>Economic</h4>
                   <ul>
-                    {analysis.global_context.global_impacts.economic.map((e, i) => (
-                      <li key={`econ-${i}`}>{e}</li>
-                    ))}
+                    {analysis.global_context.global_impacts.economic.map(
+                      (e, i) => (
+                        <li key={`econ-${i}`}>{e}</li>
+                      )
+                    )}
                   </ul>
                 </div>
               )}
@@ -129,9 +144,11 @@ function CovidDashboard() {
                 <div className="impact-column">
                   <h4>Technological</h4>
                   <ul>
-                    {analysis.global_context.global_impacts.technological.map((t, i) => (
-                      <li key={`tech-${i}`}>{t}</li>
-                    ))}
+                    {analysis.global_context.global_impacts.technological.map(
+                      (t, i) => (
+                        <li key={`tech-${i}`}>{t}</li>
+                      )
+                    )}
                   </ul>
                 </div>
               )}
@@ -141,12 +158,25 @@ function CovidDashboard() {
 
         <section className="nba-catalyst">
           <h2>📅 Pandemic Timeline & NBA Response</h2>
-          <p className="catalyst-story">{analysis?.nba_connection?.nba_as_pandemic_catalyst?.story || (typeof analysis.nba_connection === "string" ? analysis.nba_connection : "Timeline not available")}</p>
+          <p className="catalyst-story">
+            {analysis?.nba_connection?.nba_as_pandemic_catalyst?.story ||
+              (typeof analysis.nba_connection === "string"
+                ? analysis.nba_connection
+                : "Timeline not available")}
+          </p>
         </section>
 
         <section className="nba-innovations">
           <h2>🏀 NBA-Specific Impact Analysis</h2>
-          <p className="nba-impact-summary">{analysis?.nba_connection?.unique_nba_innovations?.innovations?.join?.(' ') || analysis?.nba_connection?.unique_nba_innovations?.innovations || (typeof analysis.nba_connection === 'string' ? analysis.nba_connection : '')}</p>
+          <p className="nba-impact-summary">
+            {analysis?.nba_connection?.unique_nba_innovations?.innovations?.join?.(
+              " "
+            ) ||
+              analysis?.nba_connection?.unique_nba_innovations?.innovations ||
+              (typeof analysis.nba_connection === "string"
+                ? analysis.nba_connection
+                : "")}
+          </p>
         </section>
 
         {/* Key insights and statistics */}
@@ -167,15 +197,24 @@ function CovidDashboard() {
             <div className="stats-grid">
               <div className="stat-card">
                 <h4>Peak daily cases (US)</h4>
-                <p>{analysis.statistical_insights.pandemic_scale.peak_daily_cases_us}</p>
+                <p>
+                  {
+                    analysis.statistical_insights.pandemic_scale
+                      .peak_daily_cases_us
+                  }
+                </p>
               </div>
               <div className="stat-card">
                 <h4>Total US cases</h4>
-                <p>{analysis.statistical_insights.pandemic_scale.total_us_cases}</p>
+                <p>
+                  {analysis.statistical_insights.pandemic_scale.total_us_cases}
+                </p>
               </div>
               <div className="stat-card">
                 <h4>Peak period</h4>
-                <p>{analysis.statistical_insights.pandemic_scale.peak_period}</p>
+                <p>
+                  {analysis.statistical_insights.pandemic_scale.peak_period}
+                </p>
               </div>
               <div className="stat-card">
                 <h4>Duration</h4>
@@ -190,11 +229,17 @@ function CovidDashboard() {
             <h2>🧾 COVID Data Summary (recent)</h2>
             <div className="summary-list">
               {Array.isArray(covidData.enhanced_analysis.covid_data_summary) ? (
-                covidData.enhanced_analysis.covid_data_summary.slice(0, 5).map((row, i) => (
-                  <div key={`row-${i}`} className="summary-row">
-                    <strong>{row.location}</strong>: {row.new_cases.toLocaleString ? row.new_cases.toLocaleString() : row.new_cases} new cases, {row.new_deaths} deaths
-                  </div>
-                ))
+                covidData.enhanced_analysis.covid_data_summary
+                  .slice(0, 5)
+                  .map((row, i) => (
+                    <div key={`row-${i}`} className="summary-row">
+                      <strong>{row.location}</strong>:{" "}
+                      {row.new_cases.toLocaleString
+                        ? row.new_cases.toLocaleString()
+                        : row.new_cases}{" "}
+                      new cases, {row.new_deaths} deaths
+                    </div>
+                  ))
               ) : (
                 <div>No summary available</div>
               )}
@@ -204,8 +249,18 @@ function CovidDashboard() {
 
         <section className="charts-section">
           <h2>📈 COVID-19 Global Trends Analysis</h2>
-          {(covidData?.visualization_url || covidData?.chart_url || covidData?.chart_path) && (
-            <img src={covidData.visualization_url || covidData.chart_url || covidData.chart_path} alt="COVID-19 Global Trends" className="covid-chart" />
+          {(covidData?.visualization_url ||
+            covidData?.chart_url ||
+            covidData?.chart_path) && (
+            <img
+              src={
+                covidData.visualization_url ||
+                covidData.chart_url ||
+                covidData.chart_path
+              }
+              alt="COVID-19 Global Trends"
+              className="covid-chart"
+            />
           )}
         </section>
 
