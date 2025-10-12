@@ -106,8 +106,6 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v1
 
       - name: Resolve AWS account id in task definition
-        # Replace ACCOUNT_ID in the task definition with the account id from .env
-        # If .env is not present or AWS_ACCOUNT_ID is not set, fall back to sts
         run: |
           if [ -f .env ]; then
             export $(cat .env | xargs)
@@ -119,7 +117,6 @@ jobs:
           sed -i "s/ACCOUNT_ID/$AWS_ACCOUNT_ID/g" .aws/task-definition-backend.json
 
       - name: Resolve AWS account id in task definition
-        # Replace ACCOUNT_ID placeholder with real account id in the checked out copy
         run: |
           AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           echo "Using AWS account id: $AWS_ACCOUNT_ID"
