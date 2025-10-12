@@ -1,0 +1,57 @@
+version: "3.8"
+
+services:
+  # Backend Flask API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: covid-nba-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app.py
+    volumes:
+      - ./backend/data:/app/data:ro # Mount data directory as read-only
+      - backend_cache:/app/cache # Persistent cache volume
+      - backend_charts:/app/static/charts # Persistent charts volume
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - covid-nba-network
+
+  # Frontend React App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: covid-nba-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - covid-nba-network
+
+volumes:
+  backend_cache:
+    driver: local
+  backend_charts:
+    driver: local
+
+networks:
+  covid-nba-network:
+    driver: bridge

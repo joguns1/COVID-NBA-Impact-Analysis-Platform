@@ -1,0 +1,191 @@
+.covid-container {
+  padding: 2rem;
+  font-family: "Poppins", sans-serif;
+  background: #fafbfc;
+  color: #222;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.covid-container h1 {
+  color: #b91c1c;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.highlight-banner {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.covid-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Section Styling */
+section {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+  text-align: left;
+}
+
+section h2 {
+  color: #1e40af;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+section h3 {
+  color: #374151;
+  font-size: 1.3rem;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.overview-summary, .catalyst-story, .conclusion-summary {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+/* Lists Styling */
+.key-facts ul, .insights-list, .innovations-list, .timeline-list {
+  list-style: none;
+  padding: 0;
+}
+
+.key-facts li, .insights-list li, .innovations-list li, .timeline-list li {
+  background: #f3f4f6;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+}
+
+/* Impact Categories Grid */
+.impact-categories, .sports-impacts, .changes-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.impact-category, .sports-category, .change-category {
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.impact-category ul, .sports-category ul, .change-category ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.impact-category li, .sports-category li, .change-category li {
+  background: none;
+  margin: 0.5rem 0;
+  padding: 0.25rem 0;
+  border: none;
+  border-radius: 0;
+  color: #374151;
+}
+
+/* Timeline Styling */
+.timeline {
+  margin-top: 1rem;
+}
+
+.timeline-list li {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  font-weight: 500;
+}
+
+/* Key Insights Special Styling */
+.key-insights {
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  border: 2px solid #0ea5e9;
+}
+
+.insights-list li {
+  background: #ffffff;
+  border-left: 4px solid #0ea5e9;
+  font-weight: 500;
+}
+
+/* Chart Section */
+.charts-section {
+  text-align: center;
+}
+
+.covid-chart {
+  width: 90%;
+  max-width: 800px;
+  border-radius: 10px;
+  margin-top: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Conclusion Special Styling */
+.conclusion {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border: 2px solid #22c55e;
+}
+
+.conclusion h2 {
+  color: #16a34a;
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem;
+  background: #111827;
+}
+
+.nav-bar a {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-bar a:hover {
+  color: #93c5fd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .covid-container {
+    padding: 1rem;
+  }
+  
+  .covid-container h1 {
+    font-size: 2rem;
+  }
+  
+  .impact-categories, .sports-impacts, .changes-categories {
+    grid-template-columns: 1fr;
+  }
+}

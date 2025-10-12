@@ -1,0 +1,12 @@
+Flask
+Flask-Cors
+requests
+pandas
+numpy
+matplotlib
+seaborn
+nba-api
+scipy
+openpyxl
+gunicorn
+python-dotenv

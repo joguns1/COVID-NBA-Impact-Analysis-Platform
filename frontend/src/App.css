@@ -1,0 +1,47 @@
+.app {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.team-btn {
+  background-color: #1d428a;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.team-btn:hover {
+  background-color: #c8102e;
+}
+
+.results img {
+  margin-top: 20px;
+  border-radius: 10px;
+}
+.team-results {
+  text-align: center;
+  margin-top: 2rem;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.covid-summary {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-top: 2px solid #eee;
+  font-size: 1.1rem;
+  color: #333;
+}
