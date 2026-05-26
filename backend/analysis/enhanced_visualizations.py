@@ -22,12 +22,12 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
     Create an enhanced visualization showing player averages (PPG, RPG, APG)
     """
     if team_data.empty:
-        print(f"⚠️ No data available for {team_abbr}")
+        print(f"No data available for {team_abbr}")
         return
     
     # Filter to top players by total points and ensure we have averages
     if 'PPG' not in team_data.columns:
-        print(f"⚠️ No averages data for {team_abbr}")
+        print(f"No averages data for {team_abbr}")
         return
     
     # Get top 10 players by total points across all seasons
@@ -35,13 +35,13 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
     
     # Create subplots
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(16, 12))
-    fig.suptitle(f'🏀 {team_abbr} Player Performance Analysis - Real NBA Stats', 
+    fig.suptitle(f'{team_abbr} Player Performance Analysis - Real NBA Stats', 
                  fontsize=20, fontweight='bold', y=0.98)
     
     # Chart 1: Points Per Game (Horizontal Bar Chart)
     colors1 = sns.color_palette("viridis", len(top_players))
     bars1 = ax1.barh(top_players['PLAYER_NAME'], top_players['PPG'], color=colors1)
-    ax1.set_title('📊 Points Per Game (PPG)', fontsize=14, fontweight='bold')
+    ax1.set_title('Points Per Game (PPG)', fontsize=14, fontweight='bold')
     ax1.set_xlabel('Points Per Game')
     
     # Add value labels on bars
@@ -56,7 +56,7 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
     bars2b = ax2.bar(x_pos, top_players['APG'], bottom=top_players['RPG'], 
                      label='Assists/Game', color=sns.color_palette("Oranges_r", 1)[0], alpha=0.8)
     
-    ax2.set_title('🎯 Rebounds + Assists Per Game', fontsize=14, fontweight='bold')
+    ax2.set_title('Rebounds + Assists Per Game', fontsize=14, fontweight='bold')
     ax2.set_xlabel('Players')
     ax2.set_ylabel('Per Game Stats')
     ax2.set_xticks(x_pos)
@@ -75,7 +75,7 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
             ax3.plot(player_seasons['SEASON_ID'], player_seasons['PPG'], 
                     marker='o', linewidth=2.5, markersize=8, label=player.split()[-1])
         
-        ax3.set_title('📈 Top Players: PPG Across Seasons', fontsize=14, fontweight='bold')
+        ax3.set_title('Top Players: PPG Across Seasons', fontsize=14, fontweight='bold')
         ax3.set_xlabel('Season')
         ax3.set_ylabel('Points Per Game')
         ax3.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
@@ -87,7 +87,7 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
             scatter = ax3.scatter(top_players['FG3A'], top_players['FG3_PCT'], 
                                 s=top_players['PPG']*10, alpha=0.7, 
                                 c=top_players['PPG'], cmap='viridis')
-            ax3.set_title('🎯 3-Point Shooting Efficiency', fontsize=14, fontweight='bold')
+            ax3.set_title('3-Point Shooting Efficiency', fontsize=14, fontweight='bold')
             ax3.set_xlabel('3-Point Attempts Per Game')
             ax3.set_ylabel('3-Point Percentage')
             
@@ -134,7 +134,7 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
         defensive_stats = top_players['SPG'] + top_players['BPG']
         bars4 = ax4.bar(range(len(top_players)), defensive_stats, 
                        color=sns.color_palette("Reds_r", len(top_players)))
-        ax4.set_title('🛡️ Defensive Impact (Steals + Blocks)', fontsize=14, fontweight='bold')
+        ax4.set_title('Defensive Impact (Steals + Blocks)', fontsize=14, fontweight='bold')
         ax4.set_xlabel('Players')
         ax4.set_ylabel('Steals + Blocks Per Game')
         ax4.set_xticks(range(len(top_players)))
@@ -143,7 +143,7 @@ def create_player_averages_chart(team_data, team_abbr, output_path):
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white')
     plt.close()
-    print(f"✅ Enhanced chart saved: {output_path}")
+    print(f"Enhanced chart saved: {output_path}")
 
 def create_team_comparison_chart(team_data, team_abbr, output_path):
     """
@@ -153,7 +153,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
         return
     
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(16, 12))
-    fig.suptitle(f'🏆 {team_abbr} Team Performance Analysis Across Seasons', 
+    fig.suptitle(f'{team_abbr} Team Performance Analysis Across Seasons', 
                  fontsize=20, fontweight='bold', y=0.98)
     
     # Group by season for team-level analysis
@@ -172,7 +172,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
         # Chart 1: Team scoring trends
         ax1.plot(season_stats.index, season_stats['PPG'], marker='o', linewidth=3, 
                 markersize=8, color='#FF6B35', label='Points Per Game')
-        ax1.set_title('📈 Team Scoring Trends', fontsize=14, fontweight='bold')
+        ax1.set_title('Team Scoring Trends', fontsize=14, fontweight='bold')
         ax1.set_xlabel('Season')
         ax1.set_ylabel('Average Points Per Game')
         ax1.grid(True, alpha=0.3)
@@ -202,7 +202,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
         ax2.fill(angles, normalized_values, alpha=0.25, color='#4ECDC4')
         ax2.set_xticks(angles[:-1])
         ax2.set_xticklabels(categories)
-        ax2.set_title(f'🎯 Team Balance ({latest_season})', fontsize=14, fontweight='bold')
+        ax2.set_title(f'Team Balance ({latest_season})', fontsize=14, fontweight='bold')
         ax2.set_ylim(0, 10)
         ax2.grid(True)
         
@@ -220,7 +220,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
             ax3.bar(x_pos + width, changes['SPG'], width, label='SPG Change', alpha=0.8)
             ax3.bar(x_pos + 2*width, changes['BPG'], width, label='BPG Change', alpha=0.8)
             
-            ax3.set_title('📊 Year-over-Year Changes', fontsize=14, fontweight='bold')
+            ax3.set_title('Year-over-Year Changes', fontsize=14, fontweight='bold')
             ax3.set_xlabel('Season')
             ax3.set_ylabel('Change from Previous Season')
             ax3.set_xticks(x_pos)
@@ -231,7 +231,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
         # Chart 4: Roster depth analysis
         ax4.bar(season_stats.index, season_stats['ROSTER_SIZE'], 
                color=sns.color_palette("viridis", len(season_stats)))
-        ax4.set_title('👥 Roster Size by Season', fontsize=14, fontweight='bold')
+        ax4.set_title('Roster Size by Season', fontsize=14, fontweight='bold')
         ax4.set_xlabel('Season')
         ax4.set_ylabel('Number of Players')
         plt.setp(ax4.xaxis.get_majorticklabels(), rotation=45)
@@ -247,13 +247,13 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
         # Chart 1: Player contributions
         ax1.barh(top_players['PLAYER_NAME'], top_players['PPG'], 
                 color=sns.color_palette("viridis", len(top_players)))
-        ax1.set_title('🌟 Top Scorers', fontsize=14, fontweight='bold')
+        ax1.set_title('Top Scorers', fontsize=14, fontweight='bold')
         ax1.set_xlabel('Points Per Game')
         
         # Charts 2-4: Other player stats
-        for ax, stat, title in [(ax2, 'RPG', '🏀 Top Rebounders'), 
-                               (ax3, 'APG', '🎯 Top Passers'),
-                               (ax4, 'SPG', '🛡️ Top Defenders')]:
+        for ax, stat, title in [(ax2, 'RPG', 'Top Rebounders'), 
+                       (ax3, 'APG', 'Top Passers'),
+                       (ax4, 'SPG', 'Top Defenders')]:
             top_stat = team_data.nlargest(5, stat)
             ax.bar(range(len(top_stat)), top_stat[stat], 
                   color=sns.color_palette("husl", len(top_stat)))
@@ -264,7 +264,7 @@ def create_team_comparison_chart(team_data, team_abbr, output_path):
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white')
     plt.close()
-    print(f"✅ Team comparison chart saved: {output_path}")
+    print(f"Team comparison chart saved: {output_path}")
 
 def create_covid_impact_visualization(team_data, team_abbr, output_path):
     """
@@ -274,7 +274,7 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
         return
     
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(16, 12))
-    fig.suptitle(f'🦠 COVID-19 Impact on {team_abbr} Performance (2018-2023)', 
+    fig.suptitle(f'COVID-19 Impact on {team_abbr} Performance (2018-2023)', 
                  fontsize=20, fontweight='bold', y=0.98)
     
     # Group by season
@@ -292,7 +292,7 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
                  else '#FF4500' for s in seasons]
         
         bars = ax1.bar(seasons, season_stats['PPG'], color=colors, alpha=0.8)
-        ax1.set_title('📊 Scoring Impact: Pre-COVID vs COVID vs Recovery', fontsize=14, fontweight='bold')
+        ax1.set_title('Scoring Impact: Pre-COVID vs COVID vs Recovery', fontsize=14, fontweight='bold')
         ax1.set_ylabel('Average Points Per Game')
         plt.setp(ax1.xaxis.get_majorticklabels(), rotation=45)
         
@@ -302,7 +302,7 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
                     f'{ppg:.1f}', ha='center', fontweight='bold')
         
         # Add legend
-        ax1.text(0.02, 0.95, '🟢 Normal Seasons\n🟠 COVID Affected', 
+        ax1.text(0.02, 0.95, 'Normal Seasons\nCOVID Affected', 
                 transform=ax1.transAxes, verticalalignment='top',
                 bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
         
@@ -322,7 +322,7 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
         ax2.bar(x_pos + width, [post_covid[s] for s in stats], width, 
                label='Recovery (2022+)', color='#4169E1', alpha=0.8)
         
-        ax2.set_title('📈 Statistical Comparison by Era', fontsize=14, fontweight='bold')
+        ax2.set_title('Statistical Comparison by Era', fontsize=14, fontweight='bold')
         ax2.set_xlabel('Statistics')
         ax2.set_ylabel('Average Per Game')
         ax2.set_xticks(x_pos)
@@ -340,7 +340,7 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
                 ax3.plot(recovery_data.index, recovery_data['APG'], 's-', 
                         linewidth=3, markersize=8, color='#1E90FF', label='Assists Recovery')
                 
-                ax3.set_title('🔄 Recovery Trajectory', fontsize=14, fontweight='bold')
+                ax3.set_title('Recovery Trajectory', fontsize=14, fontweight='bold')
                 ax3.set_ylabel('Per Game Stats')
                 ax3.legend()
                 ax3.grid(True, alpha=0.3)
@@ -351,11 +351,11 @@ def create_covid_impact_visualization(team_data, team_abbr, output_path):
             ax4.bar(season_stats.index, season_stats['MPG'], 
                    color=['#FF6B6B' if 'COVID' in str(s) or '2020' in str(s) or '2021' in str(s) 
                          else '#4ECDC4' for s in season_stats.index])
-            ax4.set_title('⏱️ Playing Time Impact', fontsize=14, fontweight='bold')
+            ax4.set_title('Playing Time Impact', fontsize=14, fontweight='bold')
             ax4.set_ylabel('Average Minutes Per Game')
             plt.setp(ax4.xaxis.get_majorticklabels(), rotation=45)
     
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white')
     plt.close()
-    print(f"✅ COVID impact chart saved: {output_path}")
+    print(f"COVID impact chart saved: {output_path}")

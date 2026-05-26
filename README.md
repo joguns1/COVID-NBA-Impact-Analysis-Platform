@@ -1,8 +1,8 @@
-# 🏀🦠 COVID-NBA Impact Analysis Platform
+# COVID-NBA Impact Analysis Platform
 
 A comprehensive full-stack web application analyzing the impact of COVID-19 on NBA basketball performance, featuring real-time data visualization, team analytics, and pandemic trends analysis.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -18,7 +18,7 @@ A comprehensive full-stack web application analyzing the impact of COVID-19 on N
 - [Contributing](#contributing)
 - [License](#license)
 
-## 🌟 Overview
+## Overview
 
 The COVID-NBA Impact Analysis Platform is an advanced data analytics application that examines how the COVID-19 pandemic affected NBA team and player performance from 2018-2023. The platform combines real-world COVID statistics with authentic NBA data to provide comprehensive insights into basketball's evolution during the pandemic era.
 
@@ -30,9 +30,9 @@ The COVID-NBA Impact Analysis Platform is an advanced data analytics application
 - **Global COVID Context**: Analysis across 11 countries/regions including US, UK, Canada, and more
 - **Priority Data System**: Excel workbooks → Cache → API → Enhanced fallback architecture
 
-## ✨ Features
+## Features
 
-### 🏀 NBA Analytics
+### NBA Analytics
 
 - **Team Performance Dashboard**: Interactive team selection with ESPN logo integration
 - **Player Trend Analysis**: Individual player statistics with Games Played (GP) based calculations
@@ -40,28 +40,28 @@ The COVID-NBA Impact Analysis Platform is an advanced data analytics application
 - **Real Statistics**: Authentic data from NBA.com via nba-api library
 - **Enhanced Visualizations**: 4-panel charts showing team performance and player trends
 
-### 🦠 COVID Impact Analysis
+### COVID Impact Analysis
 
 - **Global Pandemic Context**: Comprehensive COVID-19 timeline and impact assessment
 - **11-Country Analysis**: USA, UK, Canada, China, India, Brazil, Russia, Japan, Germany, France, and worldwide data
 - **Real COVID Data**: 98MB dataset from Our World in Data (429,435+ records)
 - **NBA-Specific Impact**: Analysis of league suspensions, bubble play, and performance changes
 
-### 🎨 User Interface
+### User Interface
 
 - **Responsive Design**: Modern React-based interface with CSS Grid layouts
 - **Team Logo Dashboard**: ESPN logo integration with fallback systems
 - **Interactive Navigation**: Smooth routing between NBA teams and COVID trends
 - **Real-time Loading**: Dynamic data fetching with loading states
 
-### 📊 Data Management
+### Data Management
 
 - **Priority System**: Excel-first data loading for reliability
 - **Cache Management**: Efficient data storage and retrieval
 - **Error Handling**: Comprehensive fallback mechanisms
 - **Data Validation**: Input sanitization and error checking
 
-## 🛠 Technology Stack
+## Technology Stack
 
 ### Backend
 
@@ -88,23 +88,23 @@ The COVID-NBA Impact Analysis Platform is an advanced data analytics application
 - **Code Quality**: ESLint, Prettier
 - **Testing**: Comprehensive test suites for both frontend and backend
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 CoureProject/
-├── 📁 backend/                     # Flask API server
-│   ├── 📁 analysis/                # Data analysis modules
+├── backend/                        # Flask API server
+│   ├── analysis/                   # Data analysis modules
 │   │   ├── covid_analysis.py       # COVID data processing & analysis
 │   │   ├── nba_analysis.py         # NBA statistics analysis
 │   │   ├── visualizations.py       # Chart generation
 │   │   ├── combined_analysis.py    # Integrated analysis
 │   │   └── teams_mapping.py        # Team abbreviation mapping
-│   ├── 📁 services/                # Data service layer
+│   ├── services/                   # Data service layer
 │   │   ├── covid_data.py           # COVID data loading service
 │   │   ├── excel_data.py           # Excel workbook handling
 │   │   ├── nba.py                  # NBA API integration
 │   │   └── covid.py                # COVID API integration
-│   ├── 📁 data/                    # Data storage
+│   ├── data/                       # Data storage
 │   │   ├── excel/                  # NBA Excel workbooks (150 files)
 │   │   │   ├── NBA_Stats_2018_19.xlsx
 │   │   │   ├── NBA_Stats_2019_20.xlsx
@@ -117,10 +117,10 @@ CoureProject/
 │   │       ├── COVID_Data_2020-21.xlsx
 │   │       ├── COVID_Data_2021-22.xlsx
 │   │       └── COVID_Data_2022-23.xlsx
-│   ├── 📁 static/                  # Generated charts and assets
+│   ├── static/                     # Generated charts and assets
 │   │   ├── charts/                 # Team and player visualizations
 │   │   └── plots/                  # COVID trend charts
-│   ├── 📁 tests/                   # Backend test suite
+│   ├── tests/                      # Backend test suite
 │   │   ├── test_api_routes.py      # API endpoint tests
 │   │   ├── test_covid_analysis.py  # COVID analysis tests
 │   │   ├── test_basic_functionality.py
@@ -129,15 +129,15 @@ CoureProject/
 │   ├── requirements.txt            # Python dependencies
 │   ├── pytest.ini                 # Test configuration
 │   └── Dockerfile                 # Container configuration
-├── 📁 frontend/                    # React web application
-│   ├── 📁 public/                  # Static assets
+├── frontend/                       # React web application
+│   ├── public/                     # Static assets
 │   │   └── index.html              # HTML template
-│   ├── 📁 src/                     # React source code
-│   │   ├── 📁 components/          # React components
+│   ├── src/                        # React source code
+│   │   ├── components/             # React components
 │   │   │   └── TeamDashboard.js    # Main team selection component
-│   │   ├── 📁 pages/               # Page components
+│   │   ├── pages/                  # Page components
 │   │   │   └── CovidDashboard.js   # COVID trends page
-│   │   ├── 📁 tests/               # Frontend test suite
+│   │   ├── tests/                  # Frontend test suite
 │   │   │   ├── App.test.js         # App routing tests
 │   │   │   ├── TeamDashboard.test.js # Component tests
 │   │   │   ├── CovidDashboard.test.js
@@ -154,7 +154,7 @@ CoureProject/
 └── README.md                       # Project documentation (this file)
 ```
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 
@@ -281,7 +281,7 @@ docker build -t covid-nba-frontend .
 docker run -p 3000:3000 covid-nba-frontend
 ```
 
-## � Environment Variables
+## Environment Variables
 
 The application uses environment variables to manage configuration settings securely. All sensitive information and configurable endpoints are stored in `.env` files.
 
@@ -330,11 +330,11 @@ Located in `frontend/.env`:
 
 ### Security Notes
 
-- ⚠️ **Never commit `.env` files to version control**
-- ✅ Use `.env.example` files to document required variables
-- ✅ Environment variables are automatically loaded using `python-dotenv`
-- ✅ All external API endpoints are configurable for different environments
-- ✅ React environment variables must be prefixed with `REACT_APP_`
+- **Never commit `.env` files to version control**
+- Use `.env.example` files to document required variables
+- Environment variables are automatically loaded using `python-dotenv`
+- All external API endpoints are configurable for different environments
+- React environment variables must be prefixed with `REACT_APP_`
 
 ### Production Deployment
 
@@ -345,7 +345,7 @@ For production environments, set these variables using your hosting platform's e
 - **Docker**: Use environment files or `-e` flags
 - **Vercel**: Configure in dashboard or `vercel.json`
 
-## �🔌 API Documentation
+## API Documentation
 
 ### Base URL
 
@@ -481,7 +481,7 @@ All 30 NBA teams are supported:
 - **UTA** - Utah Jazz
 - **WAS** - Washington Wizards
 
-## 📊 Data Sources
+## Data Sources
 
 ### NBA Statistics
 
@@ -503,7 +503,7 @@ All 30 NBA teams are supported:
 - **Mappings**: Custom team abbreviation handling (NOP→no, GSW→gs)
 - **Validation**: 30 official NBA team codes
 
-## 🧪 Testing
+## Testing
 
 ### Backend Testing (pytest)
 
@@ -514,7 +514,7 @@ pytest tests/ -v
 
 **Test Coverage:**
 
-- ✅ **22/24 tests passing** (91.7% success rate)
+- **22/24 tests passing** (91.7% success rate)
 - API endpoint testing
 - Data analysis functionality
 - Module structure validation
@@ -560,7 +560,7 @@ pytest tests/ --cov=analysis --cov=services --cov-report=html
 npm run test:coverage
 ```
 
-## 🔧 Development
+## Development
 
 ### Development Workflow
 
@@ -621,7 +621,7 @@ python update_real_stats.py --teams LAL,BOS --seasons 2023-24
 python update_covid_data.py --countries US,UK,CA
 ```
 
-## 🚀 Deployment
+## Deployment
 
 ### Production Setup
 
@@ -668,7 +668,7 @@ The application is designed for deployment on:
 - **Azure**: App Service, Container Instances
 - **Heroku**: Web dynos with buildpacks
 
-## 📈 Performance Optimization
+## Performance Optimization
 
 ### Backend Optimizations
 
@@ -684,83 +684,13 @@ The application is designed for deployment on:
 - **Bundle Optimization**: Webpack optimizations
 - **API Caching**: Request deduplication
 
-## 🔒 Security Considerations
+## Security Considerations
 
 - **Input Validation**: Team abbreviation sanitization
 - **CORS Configuration**: Restricted origin policies
 - **API Rate Limiting**: NBA API request throttling
 - **Error Handling**: Secure error messages
 - **Data Privacy**: No personal information storage
-
-## 🛠 Troubleshooting
-
-### Common Issues
-
-**Backend Issues:**
-
-```bash
-# NBA API connection errors
-python -c "from nba_api.stats.endpoints import teamgamelog; print('API connected')"
-
-# Excel file permissions
-chmod 644 data/excel/*.xlsx
-
-# Missing dependencies
-pip install -r requirements.txt --upgrade
-```
-
-**Frontend Issues:**
-
-```bash
-# Port conflicts
-export PORT=3001 && npm start
-
-# Package conflicts
-rm -rf node_modules package-lock.json && npm install
-
-# CORS errors (check backend CORS configuration)
-```
-
-### Debug Mode
-
-**Backend Debug:**
-
-```bash
-export FLASK_DEBUG=1
-python app.py
-```
-
-**Frontend Debug:**
-
-```bash
-npm start  # Development mode includes debugging
-```
-
-## 📝 Contributing
-
-### Contribution Guidelines
-
-1. **Fork the repository**
-2. **Create a feature branch**
-3. **Write tests for new functionality**
-4. **Ensure all tests pass**
-5. **Submit a pull request**
-
-### Code Standards
-
-- **Python**: PEP 8 compliance, type hints
-- **JavaScript**: ESLint configuration, Prettier formatting
-- **Comments**: Comprehensive documentation
-- **Testing**: Minimum 80% code coverage
-
-### Issue Reporting
-
-When reporting issues, include:
-
-- **Environment details** (OS, Python/Node versions)
-- **Steps to reproduce**
-- **Expected vs actual behavior**
-- **Error messages and stack traces**
 
 ## Acknowledgments
 
@@ -769,17 +699,5 @@ When reporting issues, include:
 - **ESPN**: Team logos and branding
 - **React Community**: Frontend frameworks
 - **Flask Community**: Backend frameworks
-
-## Support
-
-For support and questions:
-
-- **Documentation**: Check this README and inline code comments
-- **Issues**: Submit GitHub issues for bugs and feature requests
-- **Testing**: Run test suites to verify functionality
-
----
-
-**Built with ❤️ for basketball analytics and pandemic research**
 
 _Last Updated: October 2025_

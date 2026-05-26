@@ -93,7 +93,7 @@ function CovidDashboard() {
 
   return (
     <div className="covid-container">
-      <h1>🌍 COVID-19: Global Pandemic Impact on NBA Basketball</h1>
+      <h1>COVID-19: Global Pandemic Impact on NBA Basketball</h1>
       <p className="subtitle">{covidData?.insights?.subtitle}</p>
       <div className="highlight-banner">
         <p>
@@ -103,7 +103,7 @@ function CovidDashboard() {
 
       <div className="covid-results">
         <section className="pandemic-overview">
-          <h2>🌍 Global Pandemic Context</h2>
+          <h2>Global Pandemic Context</h2>
           <p className="overview-summary">
             {analysis?.global_context?.pandemic_overview?.summary ||
               (typeof analysis.global_context === "string"
@@ -113,7 +113,7 @@ function CovidDashboard() {
         </section>
 
         <section className="global-impacts">
-          <h2>🌍 Worldwide Pandemic Impacts</h2>
+          <h2>Worldwide Pandemic Impacts</h2>
           {analysis?.global_context?.global_impacts && (
             <div className="impacts-grid">
               {analysis.global_context.global_impacts.social && (
@@ -123,7 +123,7 @@ function CovidDashboard() {
                     {analysis.global_context.global_impacts.social.map(
                       (s, i) => (
                         <li key={`social-${i}`}>{s}</li>
-                      )
+                      ),
                     )}
                   </ul>
                 </div>
@@ -135,7 +135,7 @@ function CovidDashboard() {
                     {analysis.global_context.global_impacts.economic.map(
                       (e, i) => (
                         <li key={`econ-${i}`}>{e}</li>
-                      )
+                      ),
                     )}
                   </ul>
                 </div>
@@ -147,7 +147,7 @@ function CovidDashboard() {
                     {analysis.global_context.global_impacts.technological.map(
                       (t, i) => (
                         <li key={`tech-${i}`}>{t}</li>
-                      )
+                      ),
                     )}
                   </ul>
                 </div>
@@ -157,7 +157,7 @@ function CovidDashboard() {
         </section>
 
         <section className="nba-catalyst">
-          <h2>📅 Pandemic Timeline & NBA Response</h2>
+          <h2>Pandemic Timeline & NBA Response</h2>
           <p className="catalyst-story">
             {analysis?.nba_connection?.nba_as_pandemic_catalyst?.story ||
               (typeof analysis.nba_connection === "string"
@@ -167,10 +167,10 @@ function CovidDashboard() {
         </section>
 
         <section className="nba-innovations">
-          <h2>🏀 NBA-Specific Impact Analysis</h2>
+          <h2>NBA-Specific Impact Analysis</h2>
           <p className="nba-impact-summary">
             {analysis?.nba_connection?.unique_nba_innovations?.innovations?.join?.(
-              " "
+              " ",
             ) ||
               analysis?.nba_connection?.unique_nba_innovations?.innovations ||
               (typeof analysis.nba_connection === "string"
@@ -182,7 +182,7 @@ function CovidDashboard() {
         {/* Key insights and statistics */}
         {analysis?.key_insights && (
           <section className="key-insights">
-            <h2>🔎 Key Insights</h2>
+            <h2>Key Insights</h2>
             <ul>
               {analysis.key_insights.map((ki, idx) => (
                 <li key={`ki-${idx}`}>{ki}</li>
@@ -193,7 +193,7 @@ function CovidDashboard() {
 
         {analysis?.statistical_insights?.pandemic_scale && (
           <section className="stat-insights">
-            <h2>📊 Statistical Highlights</h2>
+            <h2>Statistical Highlights</h2>
             <div className="stats-grid">
               <div className="stat-card">
                 <h4>Peak daily cases (US)</h4>
@@ -226,7 +226,7 @@ function CovidDashboard() {
 
         {covidData?.enhanced_analysis?.covid_data_summary && (
           <section className="covid-data-summary">
-            <h2>🧾 COVID Data Summary (recent)</h2>
+            <h2>COVID Data Summary (recent)</h2>
             <div className="summary-list">
               {Array.isArray(covidData.enhanced_analysis.covid_data_summary) ? (
                 covidData.enhanced_analysis.covid_data_summary
@@ -248,7 +248,7 @@ function CovidDashboard() {
         )}
 
         <section className="charts-section">
-          <h2>📈 COVID-19 Global Trends Analysis</h2>
+          <h2>COVID-19 Global Trends Analysis</h2>
           {(covidData?.visualization_url ||
             covidData?.chart_url ||
             covidData?.chart_path) && (

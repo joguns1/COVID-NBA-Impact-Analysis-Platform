@@ -11,7 +11,7 @@ def plot_team_performance(team_abbr, df):
     Create enhanced team performance visualization
     """
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(16, 10))
-    fig.suptitle(f'🏆 {team_abbr} Team Performance Analysis', fontsize=18, fontweight='bold', y=0.98)
+    fig.suptitle(f'{team_abbr} Team Performance Analysis', fontsize=18, fontweight='bold', y=0.98)
     
     # Handle different column name formats
     if "WIN_PCT" in df.columns and "SEASON" in df.columns:
@@ -21,7 +21,7 @@ def plot_team_performance(team_abbr, df):
         
         # Chart 1: Win percentage trend
         bars1 = ax1.bar(seasons, win_pcts, color=plt.cm.RdYlGn(win_pcts), alpha=0.8)
-        ax1.set_title('📊 Win Percentage by Season', fontsize=14, fontweight='bold')
+        ax1.set_title('Win Percentage by Season', fontsize=14, fontweight='bold')
         ax1.set_ylabel('Win Percentage')
         ax1.set_ylim(0, 1)
         
@@ -40,12 +40,12 @@ def plot_team_performance(team_abbr, df):
         colors = ['#2E8B57', '#FFD700', '#DC143C']
         
         ax2.pie(values, labels=categories, colors=colors, autopct='%1.1f%%', startangle=90)
-        ax2.set_title('🎯 Season Performance Distribution', fontsize=14, fontweight='bold')
+        ax2.set_title('Season Performance Distribution', fontsize=14, fontweight='bold')
         
         # Chart 3: Win percentage trend line
         ax3.plot(seasons, win_pcts, marker='o', linewidth=3, markersize=8, color='#1E90FF')
         ax3.fill_between(seasons, win_pcts, alpha=0.3, color='#1E90FF')
-        ax3.set_title('📈 Performance Trend', fontsize=14, fontweight='bold')
+        ax3.set_title('Performance Trend', fontsize=14, fontweight='bold')
         ax3.set_ylabel('Win Percentage')
         ax3.grid(True, alpha=0.3)
         
@@ -63,7 +63,7 @@ def plot_team_performance(team_abbr, df):
         
         bars4 = ax4.bar(seasons, win_pcts, color=colors4, alpha=0.8)
         ax4.axhline(y=avg_win_pct, color='black', linestyle='--', alpha=0.7, label=f'Average: {avg_win_pct:.3f}')
-        ax4.set_title('🏅 Above/Below Average Performance', fontsize=14, fontweight='bold')
+        ax4.set_title('Above/Below Average Performance', fontsize=14, fontweight='bold')
         ax4.set_ylabel('Win Percentage')
         ax4.legend()
         
@@ -108,7 +108,7 @@ def plot_team_performance(team_abbr, df):
     fname = f"{team_abbr}_team.png"
     plt.savefig(f"static/charts/{fname}", dpi=300, bbox_inches='tight', facecolor='white')
     plt.close()
-    print(f"✅ Enhanced team chart saved: static/charts/{fname}")
+    print(f"Enhanced team chart saved: static/charts/{fname}")
     return fname
     return fname
 
@@ -117,7 +117,7 @@ def plot_player_trends(team_abbr, df):
     Create enhanced player performance visualization with averages
     """
     if df.empty:
-        print("⚠️ No data to plot for players")
+        print("No data to plot for players")
         return f"{team_abbr}_players.png"
 
     # Calculate REAL averages using actual Games Played data
@@ -147,13 +147,13 @@ def plot_player_trends(team_abbr, df):
 
     # Create enhanced visualization
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(16, 12))
-    fig.suptitle(f'🏀 {team_abbr} Player Performance - Real NBA Stats with ACTUAL Per-Game Averages', 
+    fig.suptitle(f'{team_abbr} Player Performance - Real NBA Stats with ACTUAL Per-Game Averages', 
                  fontsize=18, fontweight='bold', y=0.98)
 
     # Chart 1: Points Per Game (horizontal bar chart)
     colors = plt.cm.viridis(range(len(top_players)))
     bars1 = ax1.barh(top_players['PLAYER_NAME'], top_players['PPG'], color=colors)
-    ax1.set_title('📊 Points Per Game (PPG)', fontsize=14, fontweight='bold')
+    ax1.set_title('Points Per Game (PPG)', fontsize=14, fontweight='bold')
     ax1.set_xlabel('Points Per Game')
     
     # Add value labels
@@ -170,7 +170,7 @@ def plot_player_trends(team_abbr, df):
     ax2.bar(x_pos, top8['RPG'], width, label='RPG', color='#4ECDC4', alpha=0.8)
     ax2.bar([x + width for x in x_pos], top8['APG'], width, label='APG', color='#45B7D1', alpha=0.8)
     
-    ax2.set_title('🎯 Key Stats Comparison (Top 8 Players)', fontsize=14, fontweight='bold')
+    ax2.set_title('Key Stats Comparison (Top 8 Players)', fontsize=14, fontweight='bold')
     ax2.set_xlabel('Players')
     ax2.set_ylabel('Per Game Stats')
     ax2.set_xticks(x_pos)
@@ -188,7 +188,7 @@ def plot_player_trends(team_abbr, df):
                 ax3.plot(player_data['SEASON_ID'], player_data['PPG'], 
                         marker='o', linewidth=2.5, markersize=6, label=player.split()[-1])
         
-        ax3.set_title('📈 Top Players: PPG Across Seasons', fontsize=14, fontweight='bold')
+        ax3.set_title('Top Players: PPG Across Seasons', fontsize=14, fontweight='bold')
         ax3.set_xlabel('Season')
         ax3.set_ylabel('Points Per Game')
         ax3.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
@@ -204,7 +204,7 @@ def plot_player_trends(team_abbr, df):
         # Single season - show efficiency scatter
         ax3.scatter(top_players['PPG'], top_players['APG'], 
                    s=top_players['RPG']*20, alpha=0.7, c=top_players['PPG'], cmap='plasma')
-        ax3.set_title('🎯 Player Efficiency Matrix', fontsize=14, fontweight='bold')
+        ax3.set_title('Player Efficiency Matrix', fontsize=14, fontweight='bold')
         ax3.set_xlabel('Points Per Game')
         ax3.set_ylabel('Assists Per Game')
         
@@ -218,7 +218,7 @@ def plot_player_trends(team_abbr, df):
     defensive_stats = top_players['SPG'] + top_players['BPG']
     bars4 = ax4.bar(range(len(top_players)), defensive_stats, 
                    color=plt.cm.Reds(range(len(top_players))))
-    ax4.set_title('🛡️ Defensive Impact (Steals + Blocks/Game)', fontsize=14, fontweight='bold')
+    ax4.set_title('Defensive Impact (Steals + Blocks/Game)', fontsize=14, fontweight='bold')
     ax4.set_xlabel('Players')
     ax4.set_ylabel('Defensive Stats Per Game')
     ax4.set_xticks(range(len(top_players)))
@@ -235,7 +235,7 @@ def plot_player_trends(team_abbr, df):
     fname = f"{team_abbr}_players.png"
     plt.savefig(f"static/charts/{fname}", dpi=300, bbox_inches='tight', facecolor='white')
     plt.close()
-    print(f"✅ Enhanced player chart with averages saved: static/charts/{fname}")
+    print(f"Enhanced player chart with averages saved: static/charts/{fname}")
     return fname
 
 def plot_covid_trends(df, save_path="static/charts/covid_trends.png"):
@@ -275,7 +275,7 @@ def plot_covid_trends(df, save_path="static/charts/covid_trends.png"):
             ax1.plot(location_data["date"], location_data["new_cases"], 
                     marker="o", linewidth=2.5, label=location, markersize=4)
         
-        ax1.set_title("🦠 COVID-19 New Cases Trends (Last 30 Days)", fontsize=16, fontweight='bold')
+        ax1.set_title("COVID-19 New Cases Trends (Last 30 Days)", fontsize=16, fontweight='bold')
         ax1.set_xlabel("Date", fontsize=12)
         ax1.set_ylabel("New Cases", fontsize=12)
         ax1.grid(alpha=0.3)
@@ -288,7 +288,7 @@ def plot_covid_trends(df, save_path="static/charts/covid_trends.png"):
             ax2.plot(location_data["date"], location_data["new_deaths"], 
                     marker="s", linewidth=2.5, label=location, markersize=4, alpha=0.8)
         
-        ax2.set_title("💀 COVID-19 New Deaths Trends (Last 30 Days)", fontsize=16, fontweight='bold')
+        ax2.set_title("COVID-19 New Deaths Trends (Last 30 Days)", fontsize=16, fontweight='bold')
         ax2.set_xlabel("Date", fontsize=12)
         ax2.set_ylabel("New Deaths", fontsize=12)
         ax2.grid(alpha=0.3)
@@ -310,16 +310,16 @@ def plot_covid_trends(df, save_path="static/charts/covid_trends.png"):
         plt.savefig(save_path, dpi=150, bbox_inches='tight')
         plt.close()
 
-        print(f"✅ COVID trends chart saved at {save_path}")
+        print(f"COVID trends chart saved at {save_path}")
         return save_path
 
     except Exception as e:
-        print(f"⚠️ Could not generate COVID chart: {e}")
+        print(f"Could not generate COVID chart: {e}")
         
         # Create a simple fallback chart with explanation
         try:
             plt.figure(figsize=(10, 6))
-            plt.text(0.5, 0.5, f"📊 COVID-19 Data Visualization\n\nChart generation failed:\n{str(e)}\n\nUsing offline data mode", 
+            plt.text(0.5, 0.5, f"COVID-19 Data Visualization\n\nChart generation failed:\n{str(e)}\n\nUsing offline data mode", 
                     horizontalalignment='center', verticalalignment='center', 
                     fontsize=14, bbox=dict(boxstyle="round,pad=1", facecolor="lightblue"))
             plt.xlim(0, 1)

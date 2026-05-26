@@ -23,7 +23,7 @@ describe("CovidDashboard Component", () => {
 
     render(<CovidDashboard />);
     expect(
-      screen.getByText("Loading comprehensive COVID analysis...")
+      screen.getByText("Loading comprehensive COVID analysis..."),
     ).toBeInTheDocument();
   });
 
@@ -47,7 +47,7 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("Error: Failed to fetch COVID data")
+        screen.getByText("Error: Failed to fetch COVID data"),
       ).toBeInTheDocument();
     });
   });
@@ -77,17 +77,15 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(
-          "🌍 COVID-19: Global Pandemic Impact on NBA Basketball"
-        )
+        screen.getByText("COVID-19: Global Pandemic Impact on NBA Basketball"),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          "Analyzing the impact of COVID-19 on professional basketball"
-        )
+          "Analyzing the impact of COVID-19 on professional basketball",
+        ),
       ).toBeInTheDocument();
       expect(
-        screen.getByText("The pandemic reshaped the NBA landscape permanently")
+        screen.getByText("The pandemic reshaped the NBA landscape permanently"),
       ).toBeInTheDocument();
     });
   });
@@ -111,11 +109,9 @@ describe("CovidDashboard Component", () => {
     render(<CovidDashboard />);
 
     await waitFor(() => {
+      expect(screen.getByText("Global Pandemic Context")).toBeInTheDocument();
       expect(
-        screen.getByText("🌍 Global Pandemic Context")
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText(/COVID-19 emerged as a global pandemic/)
+        screen.getByText(/COVID-19 emerged as a global pandemic/),
       ).toBeInTheDocument();
     });
   });
@@ -140,10 +136,10 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("📅 Pandemic Timeline & NBA Response")
+        screen.getByText("Pandemic Timeline & NBA Response"),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/March 2020: WHO declares pandemic/)
+        screen.getByText(/March 2020: WHO declares pandemic/),
       ).toBeInTheDocument();
     });
   });
@@ -168,10 +164,10 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("🏀 NBA-Specific Impact Analysis")
+        screen.getByText("NBA-Specific Impact Analysis"),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/The NBA was among the first major sports leagues/)
+        screen.getByText(/The NBA was among the first major sports leagues/),
       ).toBeInTheDocument();
     });
   });
@@ -192,14 +188,14 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("📈 COVID-19 Global Trends Analysis")
+        screen.getByText("COVID-19 Global Trends Analysis"),
       ).toBeInTheDocument();
 
       const image = screen.getByAlt("COVID-19 Global Trends");
       expect(image).toBeInTheDocument();
       expect(image).toHaveAttribute(
         "src",
-        "http://localhost:5000/static/plots/covid_trends.png"
+        "http://localhost:5000/static/plots/covid_trends.png",
       );
     });
   });
@@ -222,9 +218,7 @@ describe("CovidDashboard Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(
-          "🌍 COVID-19: Global Pandemic Impact on NBA Basketball"
-        )
+        screen.getByText("COVID-19: Global Pandemic Impact on NBA Basketball"),
       ).toBeInTheDocument();
       expect(screen.getByText("Test subtitle")).toBeInTheDocument();
       expect(screen.getByText("Test highlight")).toBeInTheDocument();
@@ -256,7 +250,7 @@ describe("CovidDashboard Component", () => {
 
     // Should show loading initially
     expect(
-      screen.getByText("Loading comprehensive COVID analysis...")
+      screen.getByText("Loading comprehensive COVID analysis..."),
     ).toBeInTheDocument();
 
     // Resolve the promise
@@ -268,7 +262,7 @@ describe("CovidDashboard Component", () => {
     // Loading should disappear
     await waitFor(() => {
       expect(
-        screen.queryByText("Loading comprehensive COVID analysis...")
+        screen.queryByText("Loading comprehensive COVID analysis..."),
       ).not.toBeInTheDocument();
     });
   });
@@ -348,9 +342,7 @@ describe("CovidDashboard Component", () => {
     await waitFor(() => {
       // Component should handle gracefully
       expect(
-        screen.getByText(
-          "🌍 COVID-19: Global Pandemic Impact on NBA Basketball"
-        )
+        screen.getByText("COVID-19: Global Pandemic Impact on NBA Basketball"),
       ).toBeInTheDocument();
     });
 

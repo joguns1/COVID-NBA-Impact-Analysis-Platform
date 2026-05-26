@@ -19,7 +19,7 @@ def load_covid_data_from_excel(location=None, season=None):
     """
     
     if not season:
-        print("⚠️ Season parameter required")
+        print("Warning: season parameter required")
         return pd.DataFrame()
     
     # Construct workbook path (COVID files in data/covid directory)
@@ -27,7 +27,7 @@ def load_covid_data_from_excel(location=None, season=None):
     workbook_path = os.path.join(backend_dir, "data", "covid", f"COVID_Data_{season}.xlsx")
     
     if not os.path.exists(workbook_path):
-        print(f"❌ COVID workbook not found: {workbook_path}")
+        print(f"Error: COVID workbook not found: {workbook_path}")
         return pd.DataFrame()
     
     try:
@@ -37,7 +37,7 @@ def load_covid_data_from_excel(location=None, season=None):
             
             try:
                 df = pd.read_excel(workbook_path, sheet_name=sheet_name)
-                print(f"📊 Loaded COVID data for {location} ({season}): {len(df)} records")
+                print(f"Loaded COVID data for {location} ({season}): {len(df)} records")
                 return df
             except ValueError:
                 # Sheet not found, try to find similar sheet
@@ -48,10 +48,10 @@ def load_covid_data_from_excel(location=None, season=None):
                 for sheet in available_sheets:
                     if location.lower().replace(' ', '_') in sheet.lower():
                         df = pd.read_excel(workbook_path, sheet_name=sheet)
-                        print(f"📊 Loaded COVID data for {sheet} (matched {location}, {season}): {len(df)} records")
+                        print(f"Loaded COVID data for {sheet} (matched {location}, {season}): {len(df)} records")
                         return df
                 
-                print(f"⚠️ No sheet found for {location} in {season}")
+                print(f"Warning: no sheet found for {location} in {season}")
                 print(f"   Available sheets: {available_sheets}")
                 return pd.DataFrame()
         else:
@@ -66,13 +66,13 @@ def load_covid_data_from_excel(location=None, season=None):
             
             if all_data:
                 combined_df = pd.concat(all_data, ignore_index=True)
-                print(f"📊 Loaded COVID data for all locations ({season}): {len(combined_df)} records")
+                print(f"Loaded COVID data for all locations ({season}): {len(combined_df)} records")
                 return combined_df
             else:
                 return pd.DataFrame()
                 
     except Exception as e:
-        print(f"❌ Error loading COVID data from {workbook_path}: {e}")
+        print(f"Error loading COVID data from {workbook_path}: {e}")
         return pd.DataFrame()
 
 def load_all_covid_seasons(location=None):
@@ -97,7 +97,7 @@ def load_all_covid_seasons(location=None):
             records = df.to_dict(orient='records')
             all_records.extend(records)
     
-    print(f"📊 Total COVID records loaded for {location or 'all locations'}: {len(all_records)}")
+    print(f"Total COVID records loaded for {location or 'all locations'}: {len(all_records)}")
     return all_records
 
 def get_covid_data_summary():
@@ -149,7 +149,7 @@ def get_available_covid_locations(season=None):
                 locations = [sheet.replace('_', ' ') for sheet in xl_file.sheet_names]
                 return locations
             except Exception as e:
-                print(f"❌ Error reading {workbook_path}: {e}")
+                print(f"Error reading {workbook_path}: {e}")
                 return []
     else:
         # Get locations from all seasons
@@ -171,24 +171,24 @@ def get_available_covid_locations(season=None):
 
 if __name__ == "__main__":
     # Test the COVID data service
-    print("🦠 Testing COVID Data Service")
+    print("Testing COVID Data Service")
     print("=" * 50)
     
     # Test summary
     summary = get_covid_data_summary()
-    print(f"📊 COVID workbooks available: {summary['total_workbooks']}")
-    print(f"📅 Seasons: {summary['seasons']}")
+    print(f"COVID workbooks available: {summary['total_workbooks']}")
+    print(f"Seasons: {summary['seasons']}")
     
     # Test loading specific data
     us_data = load_covid_data_from_excel('United States', '2020-21')
     print(f"🇺🇸 US 2020-21 data: {len(us_data)} records")
     
     if not us_data.empty:
-        print(f"📋 Sample US data:")
+        print("Sample US data:")
         print(us_data.head(3).to_string(index=False))
     
     # Test available locations
     locations = get_available_covid_locations('2020-21')
-    print(f"🌍 Available locations for 2020-21: {locations}")
+    print(f"Available locations for 2020-21: {locations}")
     
-    print("\n✅ COVID data service test complete!")
+    print("\nCOVID data service test complete!")

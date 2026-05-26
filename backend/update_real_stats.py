@@ -29,7 +29,7 @@ def fetch_team_player_stats(team_id, season):
     Fetch real player statistics for a team and season from NBA API
     """
     try:
-        print(f"📊 Fetching real stats for team {team_id}, season {season}...")
+        print(f"Fetching real stats for team {team_id}, season {season}...")
         
         # Use leaguedashplayerstats to get season averages
         stats = leaguedashplayerstats.LeagueDashPlayerStats(
@@ -41,7 +41,7 @@ def fetch_team_player_stats(team_id, season):
         df = stats.get_data_frames()[0]
         
         if df.empty:
-            print(f"⚠️ No data found for team {team_id} in {season}")
+            print(f"Warning: no data found for team {team_id} in {season}")
             return None
             
         # Select and rename columns to match our format - INCLUDE GP for real averages
@@ -108,16 +108,16 @@ def fetch_team_player_stats(team_id, season):
         if 'MIN' in df_filtered.columns:
             df_filtered = df_filtered[df_filtered['MIN'] >= 50]  # At least 50 total minutes
         
-        print(f"✅ Retrieved {len(df_filtered)} players for team {team_id}, season {season}")
+        print(f"Retrieved {len(df_filtered)} players for team {team_id}, season {season}")
         return df_filtered
         
     except Exception as e:
-        print(f"❌ Error fetching stats for team {team_id}, season {season}: {e}")
+        print(f"Error fetching stats for team {team_id}, season {season}: {e}")
         return None
 
 def create_fallback_data(team_abbr, season):
     """Create fallback data if NBA API fails"""
-    print(f"📋 Creating fallback data for {team_abbr} {season}")
+    print(f"Creating fallback data for {team_abbr} {season}")
     
     # Enhanced player rosters (using our updated data)
     team_players = {
@@ -207,7 +207,7 @@ def update_workbooks_with_real_stats():
     """
     Update all Excel workbooks with real NBA statistics
     """
-    print("🏀 Starting real NBA statistics update...")
+    print("Starting real NBA statistics update...")
     
     ensure_excel_directory()
     nba_teams_data = get_nba_teams()
@@ -220,13 +220,13 @@ def update_workbooks_with_real_stats():
     seasons = ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23"]
     
     for season in seasons:
-        print(f"\n📅 Processing season {season}...")
+        print(f"\nProcessing season {season}...")
         workbook_path = get_excel_workbook_path(season)
         
         # Delete existing workbook to ensure fresh data
         if os.path.exists(workbook_path):
             os.remove(workbook_path)
-            print(f"🗑️ Deleted old workbook: {workbook_path}")
+            print(f"Deleted old workbook: {workbook_path}")
         
         with pd.ExcelWriter(workbook_path, engine='openpyxl') as writer:
             success_count = 0
@@ -241,11 +241,11 @@ def update_workbooks_with_real_stats():
                     # Use real NBA data
                     team_data = real_data
                     success_count += 1
-                    print(f"    ✅ Used real NBA data for {team_abbr}")
+                    print(f"    Used real NBA data for {team_abbr}")
                 else:
                     # Fallback to enhanced realistic data
                     team_data = create_fallback_data(team_abbr, season)
-                    print(f"    📋 Used fallback data for {team_abbr}")
+                    print(f"    Used fallback data for {team_abbr}")
                 
                 # Save to Excel sheet
                 team_data.to_excel(writer, sheet_name=team_abbr, index=False)
@@ -253,9 +253,9 @@ def update_workbooks_with_real_stats():
                 # Rate limiting to avoid overwhelming NBA API
                 time.sleep(0.2)
             
-            print(f"✅ Season {season} complete: {success_count}/{len(team_mapping)} teams with real data")
+            print(f"Season {season} complete: {success_count}/{len(team_mapping)} teams with real data")
     
-    print("\n🎉 All workbooks updated with real NBA statistics!")
+    print("\nAll workbooks updated with real NBA statistics!")
 
 if __name__ == "__main__":
     update_workbooks_with_real_stats()

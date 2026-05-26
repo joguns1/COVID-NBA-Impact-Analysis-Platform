@@ -217,7 +217,7 @@ def covid_insights():
         return jsonify({"error": "Unable to generate COVID insights", "details": str(e)}), 500
 
 # -------------------------------------------------------------------
-# 📊 Static Chart Serving
+# Static Chart Serving
 # -------------------------------------------------------------------
 @app.route("/charts/<path:filename>")
 def get_chart(filename):

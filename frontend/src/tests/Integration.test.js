@@ -42,12 +42,12 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Should start on NBA teams page
     expect(
-      screen.getByText("🏀 NBA Team Performance Dashboard")
+      screen.getByText("NBA Team Performance Dashboard"),
     ).toBeInTheDocument();
 
     // Navigate to COVID dashboard
@@ -57,9 +57,7 @@ describe("Integration Tests", () => {
     // Should show COVID dashboard content
     await waitFor(() => {
       expect(
-        screen.getByText(
-          "🌍 COVID-19: Global Pandemic Impact on NBA Basketball"
-        )
+        screen.getByText("COVID-19: Global Pandemic Impact on NBA Basketball"),
       ).toBeInTheDocument();
     });
   });
@@ -81,7 +79,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Find and click Lakers team card
@@ -95,7 +93,7 @@ describe("Integration Tests", () => {
     await waitFor(() => {
       expect(screen.getByText("Los Angeles Lakers")).toBeInTheDocument();
       expect(
-        screen.getByText("Lakers performed exceptionally during pandemic")
+        screen.getByText("Lakers performed exceptionally during pandemic"),
       ).toBeInTheDocument();
       expect(screen.getByText("Team Performance")).toBeInTheDocument();
       expect(screen.getByText("Player Trends")).toBeInTheDocument();
@@ -112,7 +110,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Navigation should be present on initial load
@@ -137,7 +135,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Try to click a team (should trigger API error)
@@ -146,7 +144,7 @@ describe("Integration Tests", () => {
 
     await waitFor(() => {
       expect(window.alert).toHaveBeenCalledWith(
-        "Error fetching data. Please try again later."
+        "Error fetching data. Please try again later.",
       );
     });
   });
@@ -174,7 +172,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Click Lakers first
@@ -209,19 +207,19 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Component should render regardless of viewport size
     expect(
-      screen.getByText("🏀 NBA Team Performance Dashboard")
+      screen.getByText("NBA Team Performance Dashboard"),
     ).toBeInTheDocument();
     expect(screen.getByRole("navigation")).toBeInTheDocument();
 
     // Test desktop size
     window.innerWidth = 1200;
     expect(
-      screen.getByText("🏀 NBA Team Performance Dashboard")
+      screen.getByText("NBA Team Performance Dashboard"),
     ).toBeInTheDocument();
   });
 
@@ -250,7 +248,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Click multiple teams quickly
@@ -270,24 +268,24 @@ describe("Integration Tests", () => {
     const { rerender } = render(
       <MemoryRouter initialEntries={["/", "/covid"]} initialIndex={1}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Should be on COVID page
     expect(
-      screen.getByText("Loading comprehensive COVID analysis...")
+      screen.getByText("Loading comprehensive COVID analysis..."),
     ).toBeInTheDocument();
 
     // Simulate going back
     rerender(
       <MemoryRouter initialEntries={["/", "/covid"]} initialIndex={0}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Should be on NBA teams page
     expect(
-      screen.getByText("🏀 NBA Team Performance Dashboard")
+      screen.getByText("NBA Team Performance Dashboard"),
     ).toBeInTheDocument();
   });
 
@@ -295,7 +293,7 @@ describe("Integration Tests", () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Component should unmount cleanly
@@ -306,7 +304,7 @@ describe("Integration Tests", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     // Navigation should be accessible

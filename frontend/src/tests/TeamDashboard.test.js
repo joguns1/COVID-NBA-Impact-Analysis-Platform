@@ -21,14 +21,14 @@ describe("TeamDashboard Component", () => {
   test("renders dashboard title correctly", () => {
     render(<TeamDashboard />);
     expect(
-      screen.getByText("🏀 NBA Team Performance Dashboard")
+      screen.getByText("NBA Team Performance Dashboard"),
     ).toBeInTheDocument();
   });
 
   test("renders subtitle correctly", () => {
     render(<TeamDashboard />);
     expect(
-      screen.getByText("Click a team to analyze its pandemic-era performance")
+      screen.getByText("Click a team to analyze its pandemic-era performance"),
     ).toBeInTheDocument();
   });
 
@@ -44,7 +44,7 @@ describe("TeamDashboard Component", () => {
     expect(firstTeamCard).toHaveClass("logo-card");
     expect(firstTeamCard.querySelector(".team-logo")).toBeInTheDocument();
     expect(
-      firstTeamCard.querySelector(".team-name-overlay")
+      firstTeamCard.querySelector(".team-name-overlay"),
     ).toBeInTheDocument();
   });
 
@@ -84,7 +84,7 @@ describe("TeamDashboard Component", () => {
 
   test("displays loading state during API call", async () => {
     fetch.mockImplementation(
-      () => new Promise((resolve) => setTimeout(resolve, 100))
+      () => new Promise((resolve) => setTimeout(resolve, 100)),
     );
 
     render(<TeamDashboard />);
@@ -116,7 +116,7 @@ describe("TeamDashboard Component", () => {
     await waitFor(() => {
       expect(screen.getByText("Los Angeles Lakers")).toBeInTheDocument();
       expect(
-        screen.getByText("Lakers dominated during the pandemic era")
+        screen.getByText("Lakers dominated during the pandemic era"),
       ).toBeInTheDocument();
     });
   });
@@ -163,7 +163,7 @@ describe("TeamDashboard Component", () => {
 
     await waitFor(() => {
       expect(window.alert).toHaveBeenCalledWith(
-        "Error fetching data. Please try again later."
+        "Error fetching data. Please try again later.",
       );
     });
   });
@@ -183,7 +183,7 @@ describe("TeamDashboard Component", () => {
 
     await waitFor(() => {
       expect(window.alert).toHaveBeenCalledWith(
-        "Error fetching data. Please try again later."
+        "Error fetching data. Please try again later.",
       );
     });
   });

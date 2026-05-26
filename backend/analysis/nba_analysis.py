@@ -29,7 +29,7 @@ def get_api_base_url():
     return os.getenv('API_BASE_URL', 'http://127.0.0.1:5000')
 
 # -------------------------------------------------------------------
-# 🦠 COVID-19 Impact Analysis
+# COVID-19 Impact Analysis
 # -------------------------------------------------------------------
 def analyze_covid_impact(team_abbr, performance_data):
     """
@@ -318,7 +318,7 @@ CACHE_DIR = "cache"
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 # -------------------------------------------------------------------
-# 🧩 Retry Wrapper for NBA API (Optimized)
+# Retry Wrapper for NBA API (Optimized)
 # -------------------------------------------------------------------
 def safe_teamgamelog(team_id, season, retries=2):  # Reduced retries from 3 to 2
     """Try multiple times to fetch team logs with shorter backoff."""
@@ -340,7 +340,7 @@ def safe_teamgamelog(team_id, season, retries=2):  # Reduced retries from 3 to 2
     return None
 
 # -------------------------------------------------------------------
-# 📊 TEAM PERFORMANCE (Pre-, During-, Post-COVID)
+# TEAM PERFORMANCE (Pre-, During-, Post-COVID)
 # -------------------------------------------------------------------
 def get_team_analysis(team_abbr):
     """Fetch and visualize a team's seasonal trends - PRIORITIZING EXCEL WORKBOOKS."""
@@ -543,7 +543,7 @@ def _get_fallback_team_analysis(team_abbr):
 
 
 # -------------------------------------------------------------------
-# 🧍 PLAYER PERFORMANCE (PTS per Season for Each Team)
+# PLAYER PERFORMANCE (PTS per Season for Each Team)
 # -------------------------------------------------------------------
 def get_player_trends(team_abbr):
     """Fetch player performance trends across seasons - PRIORITIZING EXCEL WORKBOOKS."""

@@ -29,16 +29,16 @@ def load_team_data_from_excel(team_abbr, season):
     workbook_path = get_excel_workbook_path(season)
     
     if not os.path.exists(workbook_path):
-        print(f"📋 Excel workbook not found: {workbook_path}")
+        print(f" Excel workbook not found: {workbook_path}")
         return None
     
     try:
         # Read the team sheet from the workbook
         team_data = pd.read_excel(workbook_path, sheet_name=team_abbr, engine='openpyxl')
-        print(f"📊 Loaded {team_abbr} data from Excel for {season}")
+        print(f" Loaded {team_abbr} data from Excel for {season}")
         return team_data
     except Exception as e:
-        print(f"⚠️ Failed to load {team_abbr} from Excel {season}: {e}")
+        print(f" Failed to load {team_abbr} from Excel {season}: {e}")
         return None
 
 def load_all_seasons_from_excel(team_abbr):
@@ -146,10 +146,10 @@ def create_sample_excel_workbooks():
         workbook_path = get_excel_workbook_path(season)
         
         if os.path.exists(workbook_path):
-            print(f"📋 Excel workbook already exists: {workbook_path}")
+            print(f" Excel workbook already exists: {workbook_path}")
             continue
         
-        print(f"📝 Creating sample Excel workbook for {season}...")
+        print(f" Creating sample Excel workbook for {season}...")
         
         with pd.ExcelWriter(workbook_path, engine='openpyxl') as writer:
             for team in nba_teams:
@@ -208,7 +208,7 @@ def create_sample_excel_workbooks():
                 df = pd.DataFrame(team_data)
                 df.to_excel(writer, sheet_name=team, index=False)
         
-        print(f"✅ Created Excel workbook: {workbook_path}")
+        print(f" Created Excel workbook: {workbook_path}")
 
 def get_excel_data_summary():
     """Get a summary of available Excel data"""
@@ -236,7 +236,7 @@ def get_excel_data_summary():
     return summary
 
 if __name__ == "__main__":
-    print("🏀 NBA Excel Data Handler")
+    print(" NBA Excel Data Handler")
     print("=" * 50)
     
     # Create sample workbooks
@@ -249,4 +249,4 @@ if __name__ == "__main__":
         if info["available"]:
             print(f"  {season}: ✅ {info['teams']} teams available")
         else:
-            print(f"  {season}: ❌ {info['error']}")
+            print(f"  {season}:  {info['error']}")
